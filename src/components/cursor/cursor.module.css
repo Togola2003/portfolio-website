@@ -1,0 +1,101 @@
+/* Curseur réticule : seuls `transform` et `opacity` changent */
+
+.root {
+  --cyan: #22d3ee;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms var(--ease);
+}
+
+.root[data-visible="true"] {
+  opacity: 1;
+}
+
+/* Sur un champ de saisie, le curseur texte natif reprend la main */
+.root[data-state="text"] {
+  opacity: 0;
+}
+
+.dot {
+  position: absolute;
+  top: -2.5px;
+  left: -2.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cyan);
+  will-change: transform;
+}
+
+.ringAnchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.ring {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 40px;
+  height: 40px;
+  transition: transform 260ms var(--ease);
+}
+
+.reticle {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: var(--cyan);
+  stroke-width: 1;
+  opacity: 0.75;
+  transition: opacity 200ms var(--ease);
+}
+
+.label {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  transform: translateX(-50%) translateY(-4px);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--cyan);
+  opacity: 0;
+  transition:
+    opacity 200ms var(--ease),
+    transform 260ms var(--ease);
+}
+
+/* Lien ou bouton : l'anneau s'élargit */
+.root[data-state="link"] .ring {
+  transform: scale(1.35);
+}
+
+/* Carte : l'anneau s'ouvre et annonce « VOIR » */
+.root[data-state="view"] .ring {
+  transform: scale(1.9);
+}
+
+.root[data-state="view"] .label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(16px);
+}
+
+/* Zone du bras : la visée se verrouille */
+.root[data-state="target"] .ring {
+  transform: scale(0.8) rotate(45deg);
+}
+
+.root[data-state="target"] .reticle {
+  opacity: 1;
+}
+
+.root[data-pressed="true"] .ring {
+  transform: scale(0.7);
+}

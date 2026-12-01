@@ -1,0 +1,128 @@
+/* ═══════════════════════════════════════════════════════════════
+   Composants de base V2. Seuls `transform`, `opacity` et
+   `stroke-dashoffset` sont animés. Tout est visible et immobile en
+   mouvement réduit, et visible sans JavaScript.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Voyant « Disponible » ── */
+.led {
+  position: relative;
+  display: inline-flex;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.led::before,
+.led::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--color-live);
+}
+
+.led::after {
+  box-shadow: 0 0 10px 1px rgba(74, 222, 128, 0.85);
+}
+
+.led::before {
+  animation: led-pulse 0.85s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes led-pulse {
+  from {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* ── Signature 1 : le tracé de la ligne cyan ── */
+.traceLine {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 900ms var(--ease-precise);
+}
+
+[data-shown="true"] > .traceLine,
+.traceLine[data-shown="true"] {
+  transform: scaleX(1);
+}
+
+/* ── Apparition au défilement ── */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity var(--dur-enter) var(--ease-precise),
+    transform var(--dur-enter) var(--ease-precise);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Signature 2 : le balayage laser ── */
+.scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 200%;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 48%,
+    rgba(34, 211, 238, 0.65) 49.7%,
+    rgba(34, 211, 238, 0.95) 50%,
+    rgba(7, 15, 28, 0.97) 50.2%,
+    rgba(7, 15, 28, 0.97) 100%
+  );
+  transform: translate3d(0, -50%, 0);
+}
+
+[data-shown="true"] > .scan {
+  animation: scan 1000ms var(--ease-precise) forwards;
+}
+
+@keyframes scan {
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Sans JavaScript : tout est visible tel quel */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .traceLine {
+    transform: none;
+  }
+  .scan {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .led::before {
+    animation: none;
+    opacity: 0;
+  }
+  .reveal,
+  .traceLine {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .scan {
+    display: none;
+  }
+}

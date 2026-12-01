@@ -1,0 +1,168 @@
+/* Colonne fixée en bas à droite : Actualités au-dessus, Ma présentation dessous */
+.dock {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.bubble {
+  --cyan: #22d3ee;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.375rem 1.125rem 0.375rem 0.375rem;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  background: rgba(7, 15, 28, 0.88);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 18px 40px -18px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  color: #f5f7fa;
+  animation: bob 2.8s ease-in-out infinite;
+}
+
+/* Flottement de haut en bas : il attire l'œil sans jamais s'arrêter brusquement */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+/* Les deux bulles ne montent pas ensemble : elles se répondent */
+.late {
+  animation-delay: -1.4s;
+}
+
+.bubble:hover,
+.bubble:focus-visible {
+  animation-play-state: paused;
+  border-color: var(--cyan);
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 999px;
+}
+
+/* Le halo déborde de la miniature : seule la photo est rognée */
+.photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #0b1a2e;
+}
+
+/* Halo qui se répète autour de la miniature */
+.thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px var(--cyan);
+  animation: halo 2.8s ease-out infinite;
+}
+
+@keyframes halo {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.92);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+.play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 15, 28, 0.35);
+  color: #f5f7fa;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.meta {
+  margin-top: 2px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+}
+
+/* Icône de l actualité, à la place de la miniature vidéo */
+.icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--cyan);
+}
+
+/* Titre de l actualité : une ligne, coupée proprement si elle est longue */
+.metaClip {
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Sous 1024 px, la barre d actions occupe le bas de l écran : les bulles se posent au-dessus */
+@media (max-width: 1023px) {
+  .dock {
+    bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.5rem);
+  }
+}
+
+/* Téléphone : pastilles rondes seules, pour ne jamais masquer un bouton */
+@media (max-width: 639px) {
+  .bubble {
+    padding: 0.25rem;
+  }
+  .thumb {
+    width: 48px;
+    height: 48px;
+  }
+  .text {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .thumb::after {
+    animation: none;
+  }
+}

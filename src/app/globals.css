@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════
+   JETONS HÉRITÉS DE LA V1
+   Conservés sous leurs anciens noms pour l'admin et les fenêtres
+   vidéo et actualité, mais alignés sur la palette V2 : bleu nuit
+   et cyan. Les rayons remplacent ceux de Tailwind (rounded-xl…).
+   ═══════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Fonds : graphite profond, jamais de noir pur ── */
+  --color-base: #0b1a2e;
+  --color-surface-1: #0d2038;
+  --color-surface-2: #12294a;
+
+  /* ── Texte ── */
+  --color-ink: #f5f7fa;
+  --color-ink-2: #b4c4d6;
+  --color-ink-3: #7d93ad;
+
+  /* ── Accent principal : actions, liens, focus, état actif ── */
+  --color-accent: #22d3ee;
+  --color-accent-hi: #67e8f9;
+
+  /* ── Accent secondaire : états particuliers uniquement ── */
+  --color-accent-2: #9fb3c8;
+
+  /* ── Chaleur : élément masqué dans l'admin ── */
+  --color-warm: #e8a33d;
+
+  /* ── Rayons : différenciés par taille de composant ──
+     Règle : jamais la même valeur partout. Le ratio rayon/taille
+     reste constant, pas la valeur absolue. */
+  --radius-sm: 8px;    /* tags, puces */
+  --radius-md: 12px;   /* petits boutons, champs */
+  --radius-lg: 16px;   /* boutons, cartes internes */
+  --radius-xl: 22px;   /* cartes */
+  --radius-2xl: 28px;  /* grands conteneurs */
+  --radius-3xl: 34px;  /* scène média, surfaces hero */
+
+  /* ── Profondeur : lumière, jamais de lueur colorée ── */
+  --shadow-e1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-e2: 0 10px 30px -16px rgba(0, 0, 0, 0.7);
+
+  /* ── Courbes ── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DESIGN SYSTEM V2 — « Engineering Blueprint »
+   Bleu nuit, un seul accent fort (le cyan « signal ») et un vert
+   réservé au statut « disponible ». Contrastes vérifiés dans
+   src/design/contrast.test.ts.
+   ═══════════════════════════════════════════════════════════════ */
+@theme {
+  /* Fonds */
+  --color-night: #0b1a2e;
+  --color-night-deep: #070f1c;
+  --color-panel: #0d2038;
+  --color-panel-hi: #12294a;
+
+  /* Texte : principal, secondaire, discret (AA sur tous les fonds) */
+  --color-fg: #f5f7fa;
+  --color-fg-2: #b4c4d6;
+  --color-fg-3: #7d93ad;
+
+  /* Accent unique : actions, ligne, états actifs */
+  --color-signal: #22d3ee;
+  --color-signal-hi: #67e8f9;
+  --color-signal-ink: #06121f;
+
+  /* Statut « disponible » uniquement */
+  --color-live: #4ade80;
+
+  /* Typographie : Geist + Geist Mono, trois graisses (400, 500, 600) */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Échelle fluide : titres courts et très grands */
+  --text-display: clamp(2.5rem, 1.55rem + 3.8vw, 4.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.04em;
+  --text-display--font-weight: 600;
+  --text-title: clamp(1.875rem, 1.35rem + 2vw, 3rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.035em;
+  --text-title--font-weight: 600;
+  --text-lead: clamp(1.25rem, 1.05rem + 0.85vw, 1.875rem);
+  --text-lead--line-height: 1.3;
+  --text-lead--letter-spacing: -0.02em;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.5;
+  --text-label--letter-spacing: 0.16em;
+
+  /* Mouvement : une seule courbe pour tout le site */
+  --ease-precise: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  /* Durées — trois valeurs, pas une par composant */
+  --dur-fast: 140ms;
+  --dur-base: 260ms;
+  --dur-slow: 420ms;
+  /* V2 : micro-interactions et entrées */
+  --dur-micro: 200ms;
+  --dur-enter: 560ms;
+
+  /* Hauteur de la barre de navigation, source unique de vérité */
+  --nav-h: 4rem;
+
+  /* Échelle d'empilement nommée */
+  --z-glow: 0;
+  --z-content: 10;
+  --z-nav: 60;
+  --z-modal: 100;
+  --z-gallery: 200;
+
+  /* Filet de lumière sur l'arête haute des surfaces —
+     c'est ce détail d'un pixel qui donne la sensation « produit ». */
+  --sheen: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 1.5rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-base);
+  color: var(--color-ink);
+  min-height: 100svh;
+  -webkit-font-smoothing: antialiased;
+  /* Un seul halo cyan, très large et très faible (admin et pages d'erreur ;
+     les pages publiques posent leur propre fond de circuit). */
+  background-image: radial-gradient(1100px 620px at 88% -8%, rgba(34, 211, 238, 0.06), transparent 62%);
+  background-attachment: fixed;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SURFACES
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Surface principale — translucidité discrète, profondeur par l'ombre */
+.glass {
+  background: rgba(28, 38, 52, 0.55);
+  backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: var(--shadow-e2), var(--sheen);
+}
+
+/* Surface secondaire, posée à l'intérieur d'une autre */
+.surface {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: var(--sheen);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   COMPOSANTS
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Boutons — rayon adapté à leur hauteur, jamais des rectangles rigides */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: var(--radius-lg);
+  padding: 0.8rem 1.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform var(--dur-fast) var(--ease-out-soft),
+              background-color var(--dur-base) var(--ease-out-soft),
+              border-color var(--dur-base) var(--ease-out-soft),
+              box-shadow var(--dur-base) var(--ease-out-soft);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: #06121f;
+  box-shadow: 0 8px 24px -12px rgba(77, 166, 255, 0.85), var(--sheen);
+}
+.btn-primary:hover {
+  background: var(--color-accent-hi);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-ink);
+  box-shadow: var(--sheen);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(77, 166, 255, 0.35);
+}
+
+/* Variante compacte — permet de tenir quatre actions sur une seule ligne */
+.btn-sm {
+  gap: 0.45rem;
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.8125rem;
+}
+
+/* ── Tuile de compétence ──
+   Surface arrondie façon tuile d'application : fond très légèrement plus
+   clair que le fond de page, arête haute éclairée, réaction au survol. */
+.skill-tile {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.018)
+  );
+  padding: 1rem;
+  box-shadow: var(--shadow-e1), var(--sheen);
+  transition: transform var(--dur-base) var(--ease-out-expo),
+              border-color var(--dur-base) var(--ease-out-soft),
+              box-shadow var(--dur-base) var(--ease-out-soft);
+}
+.skill-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(77, 166, 255, 0.35);
+  box-shadow: var(--shadow-e2), var(--sheen);
+}
+
+/* Bouton icône rond — contrôles de galerie, actions compactes */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: rgba(19, 26, 36, 0.72);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-e2);
+  transition: transform var(--dur-fast) var(--ease-out-soft),
+              background-color var(--dur-base) var(--ease-out-soft),
+              border-color var(--dur-base) var(--ease-out-soft);
+}
+.btn-icon:hover {
+  background: rgba(36, 49, 65, 0.85);
+  border-color: rgba(77, 166, 255, 0.45);
+}
+.btn-icon:active {
+  transform: scale(0.94);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ACCESSIBILITÉ
+   ═══════════════════════════════════════════════════════════════ */
+
+:focus-visible {
+  /* V2 : le focus clavier prend la couleur de l'accent unique */
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+  border-radius: var(--radius-md);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: var(--z-modal);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #06121f;
+  transition: top var(--dur-fast) var(--ease-out-soft);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Réduction du mouvement : on garde les fondus, on supprime les
+   translations et les effets liés au défilement. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Masquer la barre de défilement en gardant le scroll actif */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   V2 · Curseur réticule (voir components/cursor/ReticleCursor)
+   La classe n'est posée que sur ordinateur, hors mouvement réduit.
+   Les champs de saisie gardent le curseur texte natif.
+   ═══════════════════════════════════════════════════════════════ */
+html.has-reticle,
+html.has-reticle * {
+  cursor: none !important;
+}
+
+html.has-reticle input,
+html.has-reticle textarea,
+html.has-reticle [contenteditable="true"] {
+  cursor: text !important;
+}
