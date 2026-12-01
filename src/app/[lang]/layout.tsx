@@ -7,7 +7,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { SiteNav } from "@/components/site/SiteNav";
 import { MobileActionBar } from "@/components/site/MobileActionBar";
 import { CommandPalette } from "@/components/command/CommandPalette";
-import { ReticleCursor } from "@/components/cursor/ReticleCursor";
 import { FloatingDock } from "@/components/dock/FloatingDock";
 import { ReadingProgress } from "@/components/ui";
 import { paletteItems, shellCopy } from "@/content/siteShell";
@@ -21,9 +20,6 @@ import { alternatesFor, siteDescription, siteTitle } from "@/lib/seo";
 export function generateStaticParams(): { lang: Lang }[] {
   return [{ lang: "fr" }, { lang: "en" }];
 }
-
-/** Seules les langues fr et en existent : toute autre adresse répond 404 */
-export const dynamicParams = false;
 
 /**
  * Référencement de base du site public. Chaque page précise ensuite son
@@ -95,7 +91,6 @@ export default async function LangLayout(props: {
           />
           <FloatingDock video={c.video} news={c.news} lang={lang} />
           <CommandPalette items={paletteItems(lang, c, assets, realisations)} copy={shell.palette} />
-          <ReticleCursor viewLabel={lang === "fr" ? "VOIR" : "VIEW"} />
           {/* Mesure d'audience Vercel : sans cookie, donc sans bandeau de
               consentement. Site public uniquement : les visites de
               l'administration ne sont pas comptées. */}

@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import type { Lang } from "@/content/types";
 import { getContent } from "@/content/getContent";
 import { getRealisations, kindLabel } from "@/content/realisations";
-import { resolveSkill } from "@/lib/skill-icons";
-import { normalize } from "@/components/command/search";
+import { skillsWithProof } from "@/content/skills";
 import { Eyebrow } from "@/components/ui";
 import { alternatesFor } from "@/lib/seo";
 import { CircuitField } from "@/components/circuit/CircuitField";
-import { AboutTabs, type AboutData, type SkillCard, type TimelineStep } from "@/components/about/AboutTabs";
+import { AboutTabs, type AboutData, type TimelineStep } from "@/components/about/AboutTabs";
 
 const T = {
   fr: {
@@ -52,24 +51,7 @@ export default async function AboutPage(props: { params: Promise<{ lang: Lang }>
   ].sort((a, b) => lastYear(b.period) - lastYear(a.period));
 
   // ── Compétences : une carte par compétence, avec les réalisations où elle sert ──
-  const corpus = all.map((r) => ({
-    r,
-    text: normalize([r.title, ...r.stack, ...r.tags, ...r.points, r.summary].join(" ")),
-  }));
-  const skills: SkillCard[] = c.skills.groups.flatMap((g) =>
-    g.items.map((raw) => {
-      const s = resolveSkill(raw);
-      // « CATIA / 3DEXPERIENCE » → mots-clés « catia », « 3dexperience »
-      const keys = s.name
-        .split(/[/,()]/)
-        .map((k) => normalize(k))
-        .filter((k) => k.length >= 3 && !["niveau", "pratique"].includes(k));
-      const usedIn = corpus
-        .filter(({ text }) => keys.some((k) => new RegExp(`(^|[^a-z0-9])${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(text)))
-        .map(({ r }) => ({ title: r.title, href: r.href }));
-      return { key: `${g.title}-${raw}`, name: s.name, level: s.level ?? "", group: g.title, brand: s.brand, family: s.family, usedIn };
-    })
-  );
+  const skills = skillsWithProof(c.skills.groups, all);
 
   const data: AboutData = {
     steps,

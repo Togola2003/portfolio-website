@@ -107,6 +107,9 @@ export function SiteFooter({ lang, c, realisations }: { lang: Lang; c: SiteConte
               {c.contact.linkedin && (
                 <li><a href={c.contact.linkedin} target="_blank" rel="noopener noreferrer" className={link}>LinkedIn</a></li>
               )}
+              {c.contact.github && (
+                <li><a href={c.contact.github} target="_blank" rel="noopener noreferrer" className={link}>GitHub</a></li>
+              )}
               {c.contact.phone && (
                 <li><a href={`tel:${c.contact.phone.replace(/\s/g, "")}`} className={link}>{c.contact.phone}</a></li>
               )}

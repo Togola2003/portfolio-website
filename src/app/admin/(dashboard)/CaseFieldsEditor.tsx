@@ -20,6 +20,7 @@ export interface CaseFieldsValue {
   domains?: string[];
   resultStatus?: string;
   loopVideo?: string;
+  repo?: string;
   fr?: Localized;
   en?: Localized;
 }
@@ -91,6 +92,12 @@ export function CaseFieldsEditor({
         </label>
       </div>
 
+      <label className="block space-y-1.5">
+        <span className={lbl}>Code sur GitHub</span>
+        <input name="repo" type="url" defaultValue={value.repo ?? ""} placeholder="https://github.com/Togola2003/nom-du-depot" className={input} />
+        <span className={hint}>Facultatif. Affiche « Voir le code » sur la fiche et sur la carte de l&apos;accueil.</span>
+      </label>
+
       <fieldset className="space-y-2">
         <legend className={lbl}>Domaines (filtres de la page Projets et expériences)</legend>
         <div className="flex flex-wrap gap-2">
@@ -129,6 +136,7 @@ export function CaseFieldsEditor({
               <label className="block space-y-1.5">
                 <span className={lbl}>{fr ? "Résultat" : "Result"}</span>
                 <textarea name={`${p}_result`} rows={2} defaultValue={v.result} className={`${input} resize-y`} />
+                <span className={hint}>{fr ? "Affiché sur la carte de l'accueil : une phrase avec un chiffre vérifiable." : "Shown on the home card: one sentence with a verifiable figure."}</span>
               </label>
             </div>
           );

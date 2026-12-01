@@ -233,7 +233,7 @@ function Card({ item, index, copy }: { item: ExplorerItem; index: number; copy: 
   return (
     <Link
       href={item.href}
-      data-cursor="view"
+     
       className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-panel/70 outline-none transition-colors hover:border-signal/40 focus-visible:border-signal"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-night-deep">
@@ -274,7 +274,7 @@ function Row({ item, index, copy }: { item: ExplorerItem; index: number; copy: E
   return (
     <Link
       href={item.href}
-      data-cursor="view"
+     
       className="group flex items-center gap-4 bg-panel/40 px-4 py-4 outline-none transition-colors hover:bg-panel focus-visible:bg-panel sm:gap-6 sm:px-6"
     >
       <span className="hidden font-mono text-[11px] text-fg-3 sm:block">{pad(index + 1)}</span>

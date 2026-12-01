@@ -65,7 +65,7 @@ export default async function TextesPage() {
           <div>
             <h2 className="font-black text-ink">Accueil</h2>
             <p className="mt-1 text-sm text-ink-3">
-              Haut de page, bandeau de preuves, principes et titre du contact. Champ vide : le texte en exemple est utilisé.
+              Haut de page (sous-titre et accroche), principes et titre du contact. Champ vide : le texte en exemple est utilisé.
             </p>
           </div>
           <div className="grid gap-5 md:grid-cols-2">
@@ -80,7 +80,6 @@ export default async function TextesPage() {
                   <Field label="Sous-titre technique" name={`${l}_eyebrow`} defaultValue={v?.eyebrow} placeholder={d.eyebrow} />
                   <Field label="Accroche, ligne 1" name={`${l}_hook1`} defaultValue={v?.hook?.[0]} placeholder={d.hook[0]} />
                   <Field label="Accroche, ligne 2 (atténuée)" name={`${l}_hook2`} defaultValue={v?.hook?.[1]} placeholder={d.hook[1]} />
-                  <TextArea label="Preuves" name={`${l}_proofs`} rows={4} hint="Un fait court par ligne, uniquement du réel." defaultValue={(v?.proofs ?? []).join("\n")} placeholder={d.proofs.join("\n")} />
                   <TextArea label="Principes" name={`${l}_principles`} rows={4} hint="Un par ligne : Titre | phrase." defaultValue={(v?.principles ?? []).map((p) => `${p.title} | ${p.text}`).join("\n")} placeholder={d.principles.map((p) => `${p.title} | ${p.text}`).join("\n")} />
                   <Field label="Titre du contact" name={`${l}_contactTitle`} defaultValue={v?.contactTitle} placeholder={d.contactTitle} />
                 </div>
@@ -135,10 +134,11 @@ export default async function TextesPage() {
       <Card>
         <form action={saveContact} className="space-y-5">
           <h2 className="font-black text-ink">Contact</h2>
-          <div className="grid gap-3 md:grid-cols-3">
+          <div className="grid gap-3 md:grid-cols-2">
             <Field label="Email" name="email" defaultValue={contact.fr.email} />
             <Field label="Téléphone" name="phone" defaultValue={contact.fr.phone} />
             <Field label="LinkedIn (URL)" name="linkedin" defaultValue={contact.fr.linkedin} />
+            <Field label="GitHub (URL du profil)" name="github" defaultValue={contact.fr.github} placeholder="https://github.com/Togola2003" />
           </div>
           <div className="grid gap-5 md:grid-cols-2">
             <div className="space-y-3">

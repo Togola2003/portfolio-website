@@ -17,6 +17,7 @@ test("les champs valides sont lus et partagés entre les deux langues", () => {
       ["domains", "mecanique"],
       ["resultStatus", "simulation"],
       ["loopVideo", "projects/1791-cycle.mp4"],
+      ["repo", "https://github.com/Togola2003/lidarlab-slam-2d"],
       ["fr_role", "Conception mécanique complète"],
       ["fr_dec1_title", "Préhenseur souple"],
       ["fr_dec1_text", "Pas de capteur de force."],
@@ -29,6 +30,7 @@ test("les champs valides sont lus et partagés entre les deux langues", () => {
   assert.deepEqual(r.fr.domains, ["robotique", "mecanique"]);
   assert.equal(r.en.resultStatus, "simulation");
   assert.equal(r.fr.loopVideo, "projects/1791-cycle.mp4");
+  assert.equal(r.en.repo, "https://github.com/Togola2003/lidarlab-slam-2d");
   assert.deepEqual(r.fr.decisions, [{ title: "Préhenseur souple", text: "Pas de capteur de force." }]);
   assert.equal(r.en.role, "Full mechanical design");
 });
@@ -41,6 +43,7 @@ test("les valeurs inattendues sont neutralisées", () => {
       ["domains", "<script>"],
       ["resultStatus", "faux"],
       ["loopVideo", "../secrets/../x.mp4"],
+      ["repo", "javascript:alert(1)//github.com/a/b"],
     ])
   );
   assert.equal(r.fr.kind, "");
@@ -48,6 +51,7 @@ test("les valeurs inattendues sont neutralisées", () => {
   assert.deepEqual(r.fr.domains, []);
   assert.equal(r.fr.resultStatus, "reel");
   assert.equal(r.fr.loopVideo, "");
+  assert.equal(r.fr.repo, "");
 });
 
 test("une traduction manquante est signalée seulement si le français existe", () => {

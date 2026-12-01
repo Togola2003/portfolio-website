@@ -29,12 +29,12 @@ export default async function SkillGroupEditPage(props: { params: Promise<{ id: 
           <div className="space-y-3">
             <p className="text-xs font-black uppercase tracking-widest text-accent">Français</p>
             <Field label="Titre du groupe" name="fr_title" defaultValue={g.fr?.title} placeholder="CAO / DAO" />
-            <TextArea label="Compétences" name="fr_items" rows={5} hint="Une compétence par ligne." defaultValue={(g.fr?.items ?? []).join("\n")} />
+            <TextArea label="Compétences" name="fr_items" rows={5} hint="Une compétence par ligne, sans niveau ni pourcentage. Affichées sur l'accueil et dans À propos ; chacune est reliée automatiquement aux projets qui la citent." defaultValue={(g.fr?.items ?? []).join("\n")} />
           </div>
           <div className="space-y-3">
             <p className="text-xs font-black uppercase tracking-widest text-accent-2">English</p>
             <Field label="Group title" name="en_title" defaultValue={g.en?.title} placeholder="CAD / DAO" />
-            <TextArea label="Skills" name="en_items" rows={5} hint="One skill per line." defaultValue={(g.en?.items ?? []).join("\n")} />
+            <TextArea label="Skills" name="en_items" rows={5} hint="One skill per line, no level or percentage." defaultValue={(g.en?.items ?? []).join("\n")} />
           </div>
         </div>
         <SaveButton>Enregistrer le groupe</SaveButton>

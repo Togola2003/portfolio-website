@@ -13,6 +13,9 @@ export const DECISION_SLOTS = 3;
 /** Vidéo en boucle : uniquement un MP4 envoyé dans le dossier attendu */
 const LOOP_VIDEO = /^(projects|experiences)\/[\w.-]+\.mp4$/;
 
+/** Dépôt GitHub : https://github.com/compte/depot uniquement */
+const REPO = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/;
+
 const str = (fd: FormData, key: string, max: number) => String(fd.get(key) ?? "").trim().slice(0, max);
 
 function oneOf<T extends readonly string[]>(list: T, value: string, fallback: T[number]): T[number] {
@@ -21,6 +24,7 @@ function oneOf<T extends readonly string[]>(list: T, value: string, fallback: T[
 
 export function parseCaseFields(fd: FormData) {
   const loop = str(fd, "loopVideo", 200);
+  const repo = str(fd, "repo", 200);
   const team = Math.round(Number(fd.get("teamSize")));
   const shared = {
     kind: oneOf(KIND_CHOICES, str(fd, "kind", 20), ""),
@@ -31,6 +35,7 @@ export function parseCaseFields(fd: FormData) {
       .filter((d) => (DOMAINS as readonly string[]).includes(d)),
     resultStatus: oneOf(RESULT_STATUSES, str(fd, "resultStatus", 20), "reel"),
     loopVideo: LOOP_VIDEO.test(loop) ? loop : "",
+    repo: REPO.test(repo) ? repo : "",
   };
 
   const perLang = (p: "fr" | "en") => ({

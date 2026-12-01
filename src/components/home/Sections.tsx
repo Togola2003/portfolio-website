@@ -2,111 +2,126 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Assets, Lang, SiteContent } from "@/content/types";
 import type { Realisation } from "@/content/realisations";
-import { kindLabel, REALISATION_LABELS } from "@/content/realisations";
-import { Button, Chip, LockCorners, Reveal, SectionHeading, StatusPill } from "@/components/ui";
-import { IconArrowRight, IconDownload, IconLinkedIn, IconPhone, IconPin } from "@/components/icons";
+import { kindLabel } from "@/content/realisations";
+import type { SkillCard } from "@/components/about/AboutTabs";
+import { Button, Reveal, SectionHeading, StatusPill } from "@/components/ui";
+import { IconArrowRight, IconDownload, IconGitHub, IconLinkedIn, IconPhone, IconPin } from "@/components/icons";
 import { CopyEmail } from "./CopyEmail";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /* ═══════════════════════════════════════════════════════════════
-   Réalisations phares : des cartes qui s'empilent au défilement
+   Compétences : groupées, sans jauge, chacune reliée à sa preuve
    ═══════════════════════════════════════════════════════════════ */
 
-export function Featured({ items, lang }: { items: Realisation[]; lang: Lang }) {
+export function SkillsBand({ groups, lang }: { groups: { title: string; skills: SkillCard[] }[]; lang: Lang }) {
   const fr = lang === "fr";
-  const L = REALISATION_LABELS[lang];
   return (
-    <section aria-labelledby="phares" className="space-y-10">
-      <SectionHeading index="01" eyebrow={fr ? "Réalisations phares" : "Featured work"} title={fr ? "Ce que je construis" : "What I build"} id="phares">
-        {fr
-          ? "Trois réalisations, de la conception à l'objet qui fonctionne. Les autres sont sur le convoyeur et dans la page dédiée."
-          : "Three projects, from design to a working object. The others are on the conveyor and on the work page."}
-      </SectionHeading>
-
-      {/* Chaque carte reste collée en haut le temps que la suivante vienne la recouvrir */}
-      <ol className="space-y-8">
-        {items.map((r, i) => (
-          <li key={r.key} className="sticky" style={{ top: `calc(var(--nav-h) + 1rem + ${i * 14}px)` }}>
-            <Link
-              href={r.href}
-              data-cursor="view"
-              className="group grid overflow-hidden rounded-[28px] border border-white/10 bg-panel shadow-[0_-24px_60px_-30px_rgba(0,0,0,0.9)] outline-none focus-visible:border-signal lg:grid-cols-12"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden bg-night-deep lg:col-span-7 lg:aspect-auto lg:min-h-[440px]">
-                {r.images[0] && (
-                  <Image
-                    src={r.images[0]}
-                    alt=""
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 680px"
-                    className="object-cover transition-transform duration-700 ease-precise group-hover:scale-[1.03]"
-                  />
-                )}
-                <LockCorners />
-              </div>
-              <div className="flex flex-col p-6 sm:p-10 lg:col-span-5">
-                <p className="flex items-center justify-between font-mono text-label uppercase">
-                  <span className="text-signal">
-                    {pad(i + 1)} / {pad(items.length)}
-                  </span>
-                  <span className="text-fg-3">
-                    {kindLabel(r, lang)} · {r.period}
-                  </span>
-                </p>
-                <h3 className="mt-6 text-balance text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-fg">
-                  {r.title}
-                </h3>
-                {r.summary && <p className="mt-4 text-[17px] leading-relaxed text-fg-2">{r.summary}</p>}
-                {r.solution && (
-                  <p className="mt-5 border-l-2 border-signal/60 pl-4 text-[15px] leading-relaxed text-fg-2">{r.solution}</p>
-                )}
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
-                  <div className="flex flex-wrap gap-2">
-                    {r.domains.slice(0, 3).map((d) => (
-                      <Chip key={d}>{L.domains[d]}</Chip>
-                    ))}
-                  </div>
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-signal">
-                    {fr ? "Voir l'étude de cas" : "Read the case study"}
-                    <IconArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                  </span>
-                </div>
-              </div>
-            </Link>
-          </li>
+    <div>
+      <dl className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-panel/50">
+        {groups.map((g) => (
+          <div key={g.title} className="grid gap-1.5 px-5 py-4 sm:grid-cols-[12rem_1fr] sm:gap-6 sm:px-6">
+            <dt className="text-[15px] font-semibold text-fg">{g.title}</dt>
+            <dd className="text-[15px] leading-relaxed text-fg-2">
+              {g.skills.map((s, i) => (
+                <span key={s.key}>
+                  {s.usedIn[0] ? (
+                    <Link
+                      href={s.usedIn[0].href}
+                      title={`${fr ? "Prouvé par" : "Shown in"} : ${s.usedIn.map((u) => u.title).join(", ")}`}
+                      className="text-fg underline decoration-signal/50 underline-offset-4 transition-colors hover:text-signal-hi hover:decoration-signal"
+                    >
+                      {s.name}
+                    </Link>
+                  ) : (
+                    s.name
+                  )}
+                  {i < g.skills.length - 1 && <span className="text-fg-3"> · </span>}
+                </span>
+              ))}
+            </dd>
+          </div>
         ))}
-      </ol>
-
-      <Link href={`/${lang}/projects`} className="inline-flex items-center gap-2 font-semibold text-signal hover:text-signal-hi">
-        {fr ? "Voir toutes les réalisations" : "See all work"}
-        <IconArrowRight className="h-4 w-4" />
-      </Link>
-    </section>
+      </dl>
+      <p className="mt-3 text-sm text-fg-3">
+        {fr ? "Souligné : mène au projet qui le prouve." : "Underlined: leads to the project that shows it."}
+      </p>
+    </div>
   );
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   Bandeau de preuves
+   Réalisations phares : rôle, résultat vérifiable, code
    ═══════════════════════════════════════════════════════════════ */
 
-export function Proofs({ proofs, lang }: { proofs: string[]; lang: Lang }) {
+function teamLabel(n: number, fr: boolean): string {
+  if (n === 1) return fr ? "Individuel" : "Individual";
+  if (n === 2) return fr ? "En binôme" : "Two-person team";
+  if (n > 2) return fr ? `En équipe de ${n}` : `Team of ${n}`;
+  return "";
+}
+
+export function Featured({ items, lang }: { items: Realisation[]; lang: Lang }) {
+  const fr = lang === "fr";
+  const status = { estimation: fr ? "Calcul" : "Calculated", simulation: "Simulation" } as const;
   return (
-    <section aria-label={lang === "fr" ? "En bref" : "In short"} className="border-y border-white/8 bg-night-deep/80">
-      <ul className="mx-auto grid max-w-6xl grid-cols-1 divide-white/8 px-4 sm:grid-cols-2 sm:divide-x lg:grid-cols-4">
-        {proofs.map((p, i) => {
-          const [head, ...rest] = p.split("·");
+    <section id="realisations" aria-labelledby="phares" className="space-y-10">
+      <SectionHeading index="02" eyebrow={fr ? "Réalisations phares" : "Featured work"} title={fr ? "Ce que je construis" : "What I build"} id="phares">
+        {fr
+          ? "Trois projets, avec mon rôle, un résultat vérifiable et le code quand il est public."
+          : "Three projects, with my role, a verifiable result and the code when it is public."}
+      </SectionHeading>
+
+      <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {items.map((r) => {
+          const team = teamLabel(r.teamSize, fr);
           return (
-            <Reveal as="li" key={p} index={i} className="py-7 sm:px-6 first:sm:pl-0">
-              <span className="font-mono text-label text-signal">{pad(i + 1)}</span>
-              <p className="mt-3 text-[17px] font-semibold text-fg">{head.trim()}</p>
-              {rest.length > 0 && (
-                <p className="mt-1 font-mono text-[12px] uppercase tracking-[0.1em] text-fg-2">{rest.join("·").trim()}</p>
-              )}
-            </Reveal>
+            <li key={r.key} className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-panel/60 transition-colors hover:border-signal/40">
+              <Link href={r.href} tabIndex={-1} aria-hidden="true" className="relative block aspect-[16/10] overflow-hidden bg-night-deep">
+                {r.images[0] && (
+                  <Image src={r.images[0]} alt="" fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 380px" className="object-cover" />
+                )}
+              </Link>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="font-mono text-label uppercase text-fg-3">
+                  {kindLabel(r, lang)} · {r.period}
+                </p>
+                <h3 className="mt-3 text-[21px] font-semibold leading-snug tracking-[-0.02em] text-fg">
+                  <Link href={r.href} className="transition-colors hover:text-signal-hi">
+                    {r.title}
+                  </Link>
+                </h3>
+                {team && <p className="mt-1.5 text-sm text-fg-2">{team}</p>}
+                <p className="mt-4 text-[15px] leading-relaxed text-fg">
+                  {r.result && r.resultStatus !== "reel" && (
+                    <span className="mr-2 rounded-md border border-white/15 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-fg-2">
+                      {status[r.resultStatus]}
+                    </span>
+                  )}
+                  {r.result || r.summary}
+                </p>
+                <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-6 text-sm font-semibold">
+                  <Link href={r.href} className="inline-flex items-center gap-1.5 text-signal transition-colors hover:text-signal-hi">
+                    {fr ? "Étude de cas" : "Case study"}
+                    <IconArrowRight className="h-4 w-4" />
+                  </Link>
+                  {r.repo && (
+                    <a href={r.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-fg-2 transition-colors hover:text-fg">
+                      <IconGitHub className="h-4 w-4" />
+                      {fr ? "Code" : "Code"}
+                    </a>
+                  )}
+                </div>
+              </div>
+            </li>
           );
         })}
-      </ul>
+      </ol>
+
+      <Link href={`/${lang}/projects`} className="inline-flex items-center gap-2 font-semibold text-signal hover:text-signal-hi">
+        {fr ? "Tous les projets et expériences" : "All projects and experience"}
+        <IconArrowRight className="h-4 w-4" />
+      </Link>
     </section>
   );
 }
@@ -119,7 +134,7 @@ export function Principles({ c, lang }: { c: SiteContent; lang: Lang }) {
   const fr = lang === "fr";
   return (
     <section id="about" aria-labelledby="principes" className="space-y-10">
-      <SectionHeading index="02" eyebrow={fr ? "À propos" : "About"} title={fr ? "Ma façon de travailler" : "How I work"} id="principes" />
+      <SectionHeading index="03" eyebrow={fr ? "À propos" : "About"} title={fr ? "Ma façon de travailler" : "How I work"} id="principes" />
       <ol className="grid gap-4 md:grid-cols-3">
         {c.home.principles.map((p, i) => (
           <Reveal as="li" key={p.title} index={i} className="rounded-2xl border border-white/10 bg-panel/60 p-6 sm:p-7">
@@ -186,7 +201,7 @@ export function CvBlock({ assets, name, lang }: { assets: Assets; name: string; 
       </Link>
 
       <div className="lg:col-span-7">
-        <p className="font-mono text-label uppercase text-signal">03 / {fr ? "Document" : "Document"}</p>
+        <p className="font-mono text-label uppercase text-signal">04 / {fr ? "Document" : "Document"}</p>
         <h2 id="cv-title" className="mt-3 text-title text-fg">
           {fr ? "Mon CV en une page" : "My resume on one page"}
         </h2>
@@ -227,7 +242,7 @@ export function ContactBlock({ c, lang }: { c: SiteContent; lang: Lang }) {
   const k = c.contact;
   return (
     <section id="contact" aria-labelledby="contact-title" className="pb-8">
-      <p className="font-mono text-label uppercase text-signal">04 / Contact</p>
+      <p className="font-mono text-label uppercase text-signal">05 / Contact</p>
       <h2 id="contact-title" className="mt-4 max-w-4xl text-balance text-display text-fg">
         {c.home.contactTitle}
       </h2>
@@ -252,6 +267,14 @@ export function ContactBlock({ c, lang }: { c: SiteContent; lang: Lang }) {
             <a href={k.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-fg-2 hover:text-signal">
               <IconLinkedIn className="h-5 w-5" />
               LinkedIn
+            </a>
+          </li>
+        )}
+        {k.github && (
+          <li>
+            <a href={k.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-fg-2 hover:text-signal">
+              <IconGitHub className="h-5 w-5" />
+              GitHub
             </a>
           </li>
         )}

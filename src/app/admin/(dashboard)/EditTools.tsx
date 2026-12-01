@@ -16,6 +16,7 @@ export function caseValue(fr: Json, en: Json): CaseFieldsValue {
     domains: f.domains,
     resultStatus: f.resultStatus,
     loopVideo: f.loopVideo,
+    repo: f.repo,
     fr: loc(fr),
     en: loc(en),
   };

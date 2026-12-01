@@ -52,7 +52,7 @@ export function Gallery({
             <button
               type="button"
               onClick={() => setIndex(i)}
-              data-cursor="view"
+             
               aria-label={`${copy.open} · ${copy.figure} ${pad(i + offset)}`}
               className="group relative block aspect-[4/3] h-full w-full overflow-hidden rounded-xl border border-white/10 bg-night-deep outline-none focus-visible:border-signal"
             >

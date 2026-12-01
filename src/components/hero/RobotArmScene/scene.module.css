@@ -1,16 +1,11 @@
 /* ═══════════════════════════════════════════════════════════════
-   Scène bras + convoyeur. Seuls `transform`, `opacity` et
-   `stroke-dashoffset` sont animés.
+   Scène du bras. Seuls `opacity` et `stroke-dashoffset` sont animés,
+   une seule fois, à l'apparition.
    ═══════════════════════════════════════════════════════════════ */
 
-/* Variables communes à la scène */
-.overlay,
-.conveyor {
+.overlay {
   --cyan: #22d3ee;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.overlay {
   z-index: 20;
   overflow: visible;
 }
@@ -45,169 +40,15 @@
   }
 }
 
-/* ── Convoyeur ── */
-.conveyor {
-  opacity: 0;
-  transform: translate3d(0, 24px, 0);
-  transition:
-    opacity 700ms var(--ease),
-    transform 700ms var(--ease);
-}
-
-.conveyor[data-revealed="true"] {
-  opacity: 1;
-  transform: none;
-}
-
-.track {
-  scrollbar-width: none;
-  scroll-snap-type: x proximity;
-  overscroll-behavior-x: contain;
-  cursor: grab;
-}
-
-.track::-webkit-scrollbar {
-  display: none;
-}
-
-.track[data-dragging="true"] {
-  cursor: grabbing;
-  scroll-snap-type: none;
-}
-
-.track[data-dragging="true"] a {
-  pointer-events: none;
-}
-
-@media (max-width: 767px) {
-  .track {
-    scroll-snap-type: x mandatory;
-  }
-}
-
-/* Tapis : il fait partie du contenu défilant, il avance donc avec les cartes */
-.belt {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 14px;
-  border-block: 1px solid rgba(34, 211, 238, 0.28);
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(34, 211, 238, 0.22) 0 2px,
-    transparent 2px 22px
-  );
-}
-
-/* Rouleaux : leur rotation suit le défilement (variable --roll) */
-.roller {
-  transform: rotate(var(--roll, 0deg));
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-/* ── Carte ── */
-.card {
-  scroll-snap-align: center;
-}
-
-.media {
-  position: relative;
-  overflow: hidden;
-}
-
-.media img {
-  transition: transform 500ms var(--ease);
-}
-
-.card:hover .media img,
-.card:focus-visible .media img {
-  transform: scale(1.045);
-}
-
-/* ── Signature 3 : le verrouillage des coins de visée ── */
-.corner {
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border-color: var(--cyan);
-  opacity: 0;
-  transition:
-    transform 260ms var(--ease),
-    opacity 200ms var(--ease);
-}
-
-.corner:nth-child(1) { top: 10px; left: 10px; border-top-width: 1.5px; border-left-width: 1.5px; transform: translate(-8px, -8px); }
-.corner:nth-child(2) { top: 10px; right: 10px; border-top-width: 1.5px; border-right-width: 1.5px; transform: translate(8px, -8px); }
-.corner:nth-child(3) { bottom: 10px; left: 10px; border-bottom-width: 1.5px; border-left-width: 1.5px; transform: translate(-8px, 8px); }
-.corner:nth-child(4) { bottom: 10px; right: 10px; border-bottom-width: 1.5px; border-right-width: 1.5px; transform: translate(8px, 8px); }
-
-.card:hover .corner,
-.card:focus-visible .corner {
-  opacity: 1;
-  transform: none;
-}
-
-/* Contour tracé par la ligne cyan au survol */
-.outline rect {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 600ms var(--ease);
-}
-
-.card:hover .outline rect,
-.card:focus-visible .outline rect {
-  stroke-dashoffset: 0;
-}
-
-/* ── Signature 2 : le balayage laser à l'apparition ── */
-.scan {
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 200%;
-  pointer-events: none;
-  /* Moitié haute transparente, ligne laser au milieu, moitié basse opaque :
-     en descendant, la ligne dévoile l image au-dessus d elle. */
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    transparent 48%,
-    rgba(34, 211, 238, 0.65) 49.7%,
-    rgba(34, 211, 238, 0.95) 50%,
-    rgba(11, 26, 46, 0.97) 50.2%,
-    rgba(11, 26, 46, 0.97) 100%
-  );
-  transform: translate3d(0, -50%, 0);
-}
-
-.conveyor[data-revealed="true"] .scan {
-  animation: scan 1000ms var(--ease) forwards;
-  animation-delay: var(--delay, 0ms);
-}
-
-@keyframes scan {
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
 /* ── Mouvement réduit : tout est visible et immobile ── */
 @media (prefers-reduced-motion: reduce) {
   .trace,
-  .fade,
-  .scan,
-  .conveyor {
+  .fade {
     animation: none !important;
-    transition: none !important;
   }
   .trace { stroke-dashoffset: 0; }
   .fade { opacity: 1; }
-  .scan { display: none; }
-  .conveyor { opacity: 1; transform: none; }
 }
 
 [data-reduced="true"] .trace { animation: none; stroke-dashoffset: 0; }
 [data-reduced="true"] .fade { animation: none; opacity: 1; }
-[data-reduced="true"] .scan { display: none; }
-.conveyor[data-reduced="true"] { opacity: 1; transform: none; transition: none; }

@@ -14,9 +14,8 @@ const VideoModal = dynamic(loadModal, { ssr: false });
 /**
  * Bulle « Ma présentation ».
  *
- * Elle flotte doucement de haut en bas pour attirer l'œil, s'immobilise au
- * survol ou au focus, et ne bouge pas du tout en mouvement réduit. La vidéo
- * n'est téléchargée qu'au clic (voir VideoModal).
+ * Immobile, cerclée de cyan ; la vidéo n'est téléchargée qu'au clic
+ * (voir VideoModal).
  */
 export function VideoBubble({ video, lang }: { video: VideoContent; lang: Lang }) {
   // Durée saisie dans l'admin (« 33 s ») ; rien n'est affiché si le champ est vide

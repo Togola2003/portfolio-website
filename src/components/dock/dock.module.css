@@ -24,28 +24,11 @@
     0 18px 40px -18px rgba(0, 0, 0, 0.9),
     0 0 0 1px rgba(255, 255, 255, 0.04) inset;
   color: #f5f7fa;
-  animation: bob 2.8s ease-in-out infinite;
-}
-
-/* Flottement de haut en bas : il attire l'œil sans jamais s'arrêter brusquement */
-@keyframes bob {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -8px, 0);
-  }
-}
-
-/* Les deux bulles ne montent pas ensemble : elles se répondent */
-.late {
-  animation-delay: -1.4s;
+  transition: border-color 0.2s ease;
 }
 
 .bubble:hover,
 .bubble:focus-visible {
-  animation-play-state: paused;
   border-color: var(--cyan);
 }
 
@@ -67,26 +50,13 @@
   background: #0b1a2e;
 }
 
-/* Halo qui se répète autour de la miniature */
+/* Anneau fixe autour de la miniature */
 .thumb::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   box-shadow: 0 0 0 2px var(--cyan);
-  animation: halo 2.8s ease-out infinite;
-}
-
-@keyframes halo {
-  0% {
-    opacity: 0.9;
-    transform: scale(0.92);
-  }
-  70%,
-  100% {
-    opacity: 0;
-    transform: scale(1.18);
-  }
 }
 
 .play {
@@ -157,12 +127,5 @@
   }
   .text {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bubble,
-  .thumb::after {
-    animation: none;
   }
 }

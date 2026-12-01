@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
@@ -211,7 +211,7 @@ function StepCard({ s, t }: { s: TimelineStep; t: Copy }) {
   );
   const box = "block rounded-2xl border border-white/10 bg-panel/60 p-5 sm:p-6";
   return s.href ? (
-    <Link href={s.href} data-cursor="view" className={`group ${box} transition-colors hover:border-signal/40`}>
+    <Link href={s.href} className={`group ${box} transition-colors hover:border-signal/40`}>
       {body}
     </Link>
   ) : (
@@ -219,7 +219,7 @@ function StepCard({ s, t }: { s: TimelineStep; t: Copy }) {
   );
 }
 
-/* ── Compétences : des cubes qui flottent, une fiche au clic ── */
+/* ── Compétences : une grille de cubes, une fiche au clic ── */
 function Skills({ skills, groups, t }: { skills: SkillCard[]; groups: string[]; t: Copy }) {
   const [group, setGroup] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -257,13 +257,12 @@ function Skills({ skills, groups, t }: { skills: SkillCard[]; groups: string[]; 
 
       <div className="grid gap-8 lg:grid-cols-12">
         <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:col-span-8 xl:grid-cols-5">
-          {shown.map((s, i) => (
+          {shown.map((s) => (
             <li key={s.key}>
               <button
                 type="button"
                 aria-pressed={selected === s.key}
                 onClick={() => choose(s.key)}
-                style={{ "--float-dur": `${4.2 + (i % 5) * 0.55}s`, "--float-delay": `${-(i % 7) * 0.6}s` } as CSSProperties}
                 className={`${styles.cube} flex aspect-square w-full flex-col items-center justify-center gap-2.5 rounded-2xl border p-2 text-center ${
                   selected === s.key ? "border-signal bg-signal/10" : "border-white/10 bg-panel/70 hover:border-signal/50"
                 }`}

@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Dossiers de travail locaux, exclus de Git (dépôts GitHub, kit vidéo)
+    "github-kit/**",
+    "video-kit/**",
   ]),
 ]);
 

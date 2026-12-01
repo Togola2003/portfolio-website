@@ -66,7 +66,6 @@ export const getContent = cache(async (lang: Lang): Promise<SiteContent> => {
     home: {
       eyebrow: S.home?.eyebrow || HOME_DEFAULTS[lang].eyebrow,
       hook: S.home?.hook?.[0] ? [S.home.hook[0], S.home.hook[1] ?? ""] : HOME_DEFAULTS[lang].hook,
-      proofs: S.home?.proofs?.length ? S.home.proofs : HOME_DEFAULTS[lang].proofs,
       principles: S.home?.principles?.length ? S.home.principles : HOME_DEFAULTS[lang].principles,
       contactTitle: S.home?.contactTitle || HOME_DEFAULTS[lang].contactTitle,
     },
@@ -163,7 +162,10 @@ export const getContent = cache(async (lang: Lang): Promise<SiteContent> => {
       interests: S.misc?.skillsInterests ?? [],
     },
 
-    contact: S.contact ?? { email: "", phone: "", linkedin: "", location: "" },
+    contact: {
+      ...(S.contact ?? { email: "", phone: "", linkedin: "", location: "" }),
+      github: isGitHubUrl(S.contact?.github) ? S.contact.github : "",
+    },
 
     // L'ancienne mention « Fait avec Next.js + Tailwind » n'est plus affichée
     footer: {
@@ -190,6 +192,11 @@ export const getAssets = cache(async (): Promise<Assets> => {
   };
 });
 
+/** Adresse d'un dépôt ou d'un profil GitHub, rien d'autre */
+function isGitHubUrl(v: unknown): v is string {
+  return typeof v === "string" && /^https:\/\/github\.com\/[\w.-]+(\/[\w.-]+)?\/?$/.test(v);
+}
+
 /** Champs V2 de l'étude de cas, avec des valeurs sûres si absents */
 function caseFields(t: Partial<CaseText>): CaseFields {
   const status: ResultStatus[] = ["reel", "estimation", "simulation"];
@@ -202,6 +209,7 @@ function caseFields(t: Partial<CaseText>): CaseFields {
     teamSize: Number(t.teamSize) > 0 ? Number(t.teamSize) : 0,
     domains: Array.isArray(t.domains) ? t.domains : [],
     loopVideo: mediaUrl(t.loopVideo ?? ""),
+    repo: isGitHubUrl(t.repo) ? t.repo : "",
   };
 }
 

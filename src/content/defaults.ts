@@ -10,14 +10,8 @@ import type { HomeContent, Lang, NowContent } from "./types";
  */
 export const HOME_DEFAULTS: Record<Lang, HomeContent> = {
   fr: {
-    eyebrow: "Élève-ingénieur mécatronique · EIGSI La Rochelle · 5e année",
+    eyebrow: "Élève-ingénieur mécatronique · conception mécanique et systèmes embarqués · EIGSI",
     hook: ["Mécanique, électronique, code.", "Je fais tourner l'ensemble."],
-    proofs: [
-      "Bras robotisé · conçu en équipe de 4",
-      "VOLTIFY · 100 % des simulations énergétiques",
-      "Vision par ordinateur · projet personnel",
-      "ROS 2 · en cours de formation",
-    ],
     principles: [
       {
         title: "Retirer avant d'ajouter",
@@ -32,14 +26,8 @@ export const HOME_DEFAULTS: Record<Lang, HomeContent> = {
     contactTitle: "Construisons quelque chose.",
   },
   en: {
-    eyebrow: "Mechatronics engineering student · EIGSI La Rochelle · 5th year",
+    eyebrow: "Mechatronics engineering student · mechanical design and embedded systems · EIGSI",
     hook: ["Mechanics, electronics, code.", "I make them run together."],
-    proofs: [
-      "Robotic arm · designed in a team of 4",
-      "VOLTIFY · 100% of the energy simulations",
-      "Computer vision · personal project",
-      "ROS 2 · currently learning",
-    ],
     principles: [
       {
         title: "Remove before adding",

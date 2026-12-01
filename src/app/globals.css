@@ -315,18 +315,3 @@ body {
   scrollbar-width: none;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   V2 · Curseur réticule (voir components/cursor/ReticleCursor)
-   La classe n'est posée que sur ordinateur, hors mouvement réduit.
-   Les champs de saisie gardent le curseur texte natif.
-   ═══════════════════════════════════════════════════════════════ */
-html.has-reticle,
-html.has-reticle * {
-  cursor: none !important;
-}
-
-html.has-reticle input,
-html.has-reticle textarea,
-html.has-reticle [contenteditable="true"] {
-  cursor: text !important;
-}

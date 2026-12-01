@@ -26,8 +26,7 @@ export interface WorkcellProps {
  * Zone de travail du bras robotisé.
  *
  * Le bras ne quitte jamais cette zone. Il y enchaîne son cycle de prise et
- * de dépose, et suit la souris uniquement quand elle y entre. Le curseur
- * réticule du site passe alors en mode « cible » (`data-cursor="target"`).
+ * de dépose, et suit la souris uniquement quand elle y entre.
  *
  * Les paramètres (longueurs, butées, couleurs) sont dans `constants.ts`.
  */
@@ -36,7 +35,7 @@ export function Workcell({ labels, className = "", forceReduced = false }: Workc
   const hostRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div ref={hostRef} data-cursor="target" className={`relative ${className}`}>
+    <div ref={hostRef} className={`relative ${className}`}>
       <ArmCanvas hostRef={hostRef} reduced={reduced} labels={labels} />
     </div>
   );

@@ -48,6 +48,8 @@ export interface Realisation {
   resultStatus: ResultStatus;
   teamSize: number;
   loopVideo: string;
+  /** Dépôt GitHub ; vide si le code n'est pas publié */
+  repo: string;
 }
 
 /** Type affiché : celui choisi dans l'admin, sinon celui déduit */
@@ -69,6 +71,7 @@ function caseOf(f: CaseFields) {
     resultStatus: f.resultStatus,
     teamSize: f.teamSize,
     loopVideo: f.loopVideo,
+    repo: f.repo,
   };
 }
 

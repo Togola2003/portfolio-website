@@ -52,16 +52,6 @@
   opacity: 0.25;
 }
 
-.field[data-active="true"] .led {
-  animation: blink 1.6s steps(2, jump-none) infinite;
-}
-
-@keyframes blink {
-  to {
-    opacity: 0.9;
-  }
-}
-
 .parts {
   fill: rgba(7, 15, 28, 0.9);
   stroke: rgba(34, 211, 238, 0.32);
@@ -90,53 +80,10 @@
   }
 }
 
-/* Impulsion : un court segment lumineux qui parcourt la piste */
-.pulse,
-.glow {
-  fill: none;
-  stroke-linecap: round;
-  stroke-dasharray: 4 200;
-  stroke-dashoffset: 4;
-  animation: travel linear infinite;
-  animation-play-state: paused;
-  opacity: 0;
-}
-
-.pulse {
-  stroke: #67e8f9;
-  stroke-width: 1.6;
-}
-
-.glow {
-  stroke: rgba(34, 211, 238, 0.22);
-  stroke-width: 6;
-  stroke-dasharray: 7 200;
-  stroke-dashoffset: 5.5;
-}
-
-.field[data-active="true"][data-drawn="true"] .pulse,
-.field[data-active="true"][data-drawn="true"] .glow {
-  animation-play-state: running;
-  opacity: 1;
-}
-
-@keyframes travel {
-  to {
-    stroke-dashoffset: -100;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .trace,
   .field[data-drawn="true"] .trace {
     animation: none;
     stroke-dashoffset: 0;
-  }
-  .pulse,
-  .glow {
-    display: none;
-  }
-  .field[data-active="true"] .led {
-    animation: none;
   }
 }

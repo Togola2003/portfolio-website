@@ -156,7 +156,8 @@ export function ProjectForm({ project, caseFields }: { project: Project | null; 
         <span className="space-y-1">
           <span className={`${lbl} block text-amber-300`}>Mettre en avant sur l&apos;accueil</span>
           <span className={`${hint} block`}>
-            Les projets cochés apparaissent dans « Réalisations phares ». Si aucun
+            Les projets cochés apparaissent dans « Réalisations phares » (trois au plus, projets et
+            expériences confondus), avec leur rôle, leur résultat et le lien vers le code. Si aucun
             n&apos;est coché, les trois premiers de la liste sont affichés.
           </span>
         </span>

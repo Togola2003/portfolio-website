@@ -20,6 +20,8 @@ export interface CaseText {
   domains: string[];
   /** Chemin dans le bucket media */
   loopVideo: string;
+  /** Dépôt GitHub du projet (https://github.com/…) */
+  repo: string;
   featured: boolean;
 }
 

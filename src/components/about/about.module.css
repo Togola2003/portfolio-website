@@ -1,25 +1,8 @@
-/* ── Cubes de compétences : un léger flottement, chacun à son rythme ── */
+/* ── Cubes de compétences : immobiles, seul le survol réagit ── */
 .cube {
-  animation: float var(--float-dur, 5s) ease-in-out var(--float-delay, 0s) infinite;
   transition:
     border-color 200ms var(--ease-precise),
     background-color 200ms var(--ease-precise);
-}
-
-.cube:hover,
-.cube:focus-visible,
-.cube[aria-pressed="true"] {
-  animation-play-state: paused;
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -5px, 0);
-  }
 }
 
 /* ── Frise : la ligne cyan se trace au défilement ── */
@@ -38,10 +21,4 @@
   background: var(--color-signal);
   border-color: var(--color-signal);
   box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.15);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cube {
-    animation: none;
-  }
 }

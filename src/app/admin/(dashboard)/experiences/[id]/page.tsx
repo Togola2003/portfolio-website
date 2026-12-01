@@ -60,7 +60,7 @@ export default async function ExperienceEditPage(props: { params: Promise<{ id: 
           <input type="checkbox" name="featured" defaultChecked={e.fr?.featured === true} className="mt-0.5 h-4 w-4 accent-amber-500" />
           <span className="space-y-1">
             <span className="block text-xs font-bold uppercase tracking-wide text-amber-300">Mettre en avant sur l&apos;accueil</span>
-            <span className="block text-xs text-ink-3">Apparaît dans « Réalisations phares » (trois au plus, projets et expériences confondus).</span>
+            <span className="block text-xs text-ink-3">Apparaît dans « Réalisations phares » (trois au plus, projets et expériences confondus), avec le rôle et le résultat.</span>
           </span>
         </label>
         <CaseFieldsEditor value={caseValue(e.fr, e.en)} folder="experiences" />

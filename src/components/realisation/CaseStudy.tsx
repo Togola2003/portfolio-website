@@ -5,7 +5,7 @@ import type { Realisation } from "@/content/realisations";
 import { kindLabel, REALISATION_LABELS } from "@/content/realisations";
 import { CircuitField } from "@/components/circuit/CircuitField";
 import { Chip, Eyebrow, LockCorners, Reveal, ScanFrame } from "@/components/ui";
-import { IconArrowLeft, IconArrowRight } from "@/components/icons";
+import { IconArrowLeft, IconArrowRight, IconGitHub } from "@/components/icons";
 import { Gallery } from "./Gallery";
 import { LoopVideo } from "./LoopVideo";
 import { jsonLd } from "@/lib/seo";
@@ -14,6 +14,7 @@ import { SITE_URL } from "@/lib/site";
 const T = {
   fr: {
     back: "Projets et expériences",
+    code: "Voir le code",
     sheet: "Fiche technique",
     type: "Type",
     period: "Période",
@@ -43,6 +44,7 @@ const T = {
   },
   en: {
     back: "Projects and experience",
+    code: "See the code",
     sheet: "Technical sheet",
     type: "Type",
     period: "Period",
@@ -187,6 +189,17 @@ export function CaseStudy({
                 ))}
               </div>
             )}
+            {r.repo && (
+              <a
+                href={r.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex h-11 items-center gap-2.5 rounded-full border border-white/20 px-5 text-[15px] font-semibold text-fg transition-colors hover:border-signal/70 hover:text-signal-hi"
+              >
+                <IconGitHub className="h-5 w-5" />
+                {t.code}
+              </a>
+            )}
           </div>
 
           {/* Cartouche technique */}
@@ -273,7 +286,7 @@ export function CaseStudy({
       {next && (
         <Link
           href={next.href}
-          data-cursor="view"
+         
           className="group relative block overflow-hidden rounded-[28px] border border-white/10 bg-night-deep outline-none focus-visible:border-signal"
         >
           <div className="relative h-80 sm:h-auto sm:aspect-[21/9]">

@@ -23,13 +23,15 @@
 
 ## Ce que fait le site
 
+- **Compétences reliées à leurs preuves** : chaque outil mène automatiquement au projet qui l'utilise.
+- **Trois réalisations phares** avec mon rôle, un résultat vérifiable et le lien vers le code.
 - **Bras robotique animé** calculé par modèle géométrique inverse (3 axes), qui rejoue un cycle prise et dépose.
 - **Projets et expériences** dans une même page, avec filtres, et une fiche technique par réalisation.
 - **Recherche rapide** `Ctrl + K` dans tout le site.
-- **Administration** : textes, projets, expériences, compétences, CV et photo se modifient en ligne, en français et en anglais.
+- **Administration** : textes, projets, expériences, compétences, CV et photo se modifient en ligne, en français et en anglais ; une fiche ajoutée s'affiche sans redéploiement.
 - **Référencement** : une page par langue, image de partage générée automatiquement.
 
-![Le bras robotique animé et le convoyeur de projets](.github/assets/portfolio-bras-robotique.webp)
+![Compétences reliées aux projets et bras robotique](.github/assets/portfolio-competences.webp)
 
 ## Lancer le projet
 

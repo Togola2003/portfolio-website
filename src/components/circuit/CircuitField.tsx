@@ -6,13 +6,9 @@ import styles from "./circuit.module.css";
 
 /**
  * Fond de circuit imprimé : bus de pistes parallèles routées à 45°, puces,
- * composants et vias. Les pistes se tracent quand la zone entre à l'écran,
- * puis des trains d'impulsions lumineuses y circulent.
- *
- * Coût maîtrisé :
- *  - quelques dizaines de tracés SVG statiques, calculés une seule fois ;
- *  - animations en CSS, en pause dès que la zone sort de l'écran ;
- *  - mouvement réduit : circuit visible et immobile, sans impulsion.
+ * composants et vias. Les pistes se tracent une fois, quand la zone entre à
+ * l'écran, puis le fond reste immobile : le décor ne doit pas détourner
+ * l'attention du contenu. Mouvement réduit : circuit visible d'emblée.
  */
 function Layer({ board, className }: { board: Board; className: string }) {
   return (
@@ -46,18 +42,6 @@ function Layer({ board, className }: { board: Board; className: string }) {
         ))}
       </g>
 
-      {/* Chaque impulsion : un halo large et pâle, et un cœur fin et vif */}
-      <g>
-        {board.pulses.map((p, i) => {
-          const timing = { animationDuration: `${p.dur}s`, animationDelay: `${p.delay}s` };
-          return (
-            <g key={i}>
-              <path d={p.d} pathLength={100} className={styles.glow} style={timing} />
-              <path d={p.d} pathLength={100} className={styles.pulse} style={timing} />
-            </g>
-          );
-        })}
-      </g>
     </svg>
   );
 }
@@ -69,13 +53,14 @@ function Layer({ board, className }: { board: Board; className: string }) {
 export function CircuitField({ variant = "hero" }: { variant?: "hero" | "band" }) {
   const ref = useRef<HTMLDivElement>(null);
 
-  // Tracé à la première apparition, impulsions seulement quand c'est visible
+  // Tracé à la première apparition, une seule fois
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) el.dataset.drawn = "true";
-      el.dataset.active = entry.isIntersecting ? "true" : "false";
+      if (!entry.isIntersecting) return;
+      el.dataset.drawn = "true";
+      io.disconnect();
     });
     io.observe(el);
     return () => io.disconnect();
@@ -85,7 +70,6 @@ export function CircuitField({ variant = "hero" }: { variant?: "hero" | "band" }
     <div
       ref={ref}
       className={styles.field}
-      data-active="false"
       data-drawn="false"
     >
       <Layer board={variant === "band" ? BAND : WIDE} className={`${styles.layer} hidden md:block`} />

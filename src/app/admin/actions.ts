@@ -136,12 +136,11 @@ function principles(v: FormDataEntryValue | null) {
     .filter((p) => p.title);
 }
 
-/** Accueil V2 : sous-titre, accroche, preuves, principes, titre du contact */
+/** Accueil V2 : sous-titre, accroche, principes, titre du contact */
 export async function saveHome(formData: FormData) {
   const block = (p: "fr" | "en") => ({
     eyebrow: text(formData.get(`${p}_eyebrow`), 120),
     hook: [text(formData.get(`${p}_hook1`), 80), text(formData.get(`${p}_hook2`), 80)],
-    proofs: lines(formData.get(`${p}_proofs`)).slice(0, 8).map((s) => s.slice(0, 80)),
     principles: principles(formData.get(`${p}_principles`)),
     contactTitle: text(formData.get(`${p}_contactTitle`), 80),
   });
@@ -182,6 +181,9 @@ export async function saveContact(formData: FormData) {
     email: String(formData.get("email") ?? "").trim(),
     phone: String(formData.get("phone") ?? "").trim(),
     linkedin: String(formData.get("linkedin") ?? "").trim(),
+    github: /^https:\/\/github\.com\/[\w.-]+\/?$/.test(String(formData.get("github") ?? "").trim())
+      ? String(formData.get("github")).trim()
+      : "",
   };
   await writeSingleton(
     "contact",

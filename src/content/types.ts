@@ -32,6 +32,8 @@ export interface CaseFields {
   domains: string[];
   /** URL publique d'une vidéo en boucle, muette */
   loopVideo: string;
+  /** Dépôt GitHub du projet ; vide si aucun */
+  repo: string;
 }
 
 export interface ExperienceItem extends CaseFields {
@@ -149,8 +151,6 @@ export interface HomeContent {
   eyebrow: string;
   /** Accroche en deux lignes : la première claire, la seconde atténuée */
   hook: [string, string];
-  /** Bandeau de preuves : faits courts, dans l'ordre */
-  proofs: string[];
   /** Aperçu « À propos » : trois principes */
   principles: { title: string; text: string }[];
   contactTitle: string;
@@ -200,6 +200,8 @@ export interface SiteContent {
     email: string;
     phone: string;
     linkedin: string;
+    /** Profil GitHub (https://github.com/…) */
+    github?: string;
     location: string;
   };
 

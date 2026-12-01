@@ -30,7 +30,7 @@ export function NewsBubble({ news, lang }: { news: NewsContent; lang: Lang }) {
         }}
         onPointerEnter={loadPanel}
         onFocus={loadPanel}
-        className={`${styles.bubble} ${styles.late}`}
+        className={styles.bubble}
         aria-haspopup="dialog"
         aria-label={label}
       >
